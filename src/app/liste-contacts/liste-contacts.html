@@ -1,0 +1,36 @@
+<!-- liste-contacts.component.html -->
+<div>
+  <h2>📋 Liste des Contacts ({{ contacts.length }})</h2>
+  <small>Chargée à : {{ dateChargement }}</small>
+
+  <!-- Barre de recherche -->
+  <input [(ngModel)]="recherche"
+         placeholder="🔍 Rechercher un contact...">
+
+  <p class="recherche-info">{{ contactsFiltres.length }} résultat(s)</p>
+
+  <p class="stats" *ngIf="nombreAjouts > 0">
+    ✅ {{ nombreAjouts }} contact(s) ajouté(s) depuis le chargement
+  </p>
+
+  <!-- Liste vide -->
+  <p class="vide" *ngIf="contacts.length === 0">
+    Aucun contact pour le moment.
+  </p>
+
+  <!-- Liste des contacts filtrés -->
+  <ul *ngIf="contacts.length > 0">
+    <li *ngFor="let c of contactsFiltres; let i = index">
+      <span>{{ i + 1 }}.</span>
+      <strong>{{ c.nom }}</strong>
+      — {{ c.email }}
+      <small *ngIf="c.telephone"> | {{ c.telephone }}</small>
+      <button (click)="supprimer(i)">✖</button>
+    </li>
+  </ul>
+
+  <!-- Aucun résultat de recherche -->
+  <p class="vide" *ngIf="contacts.length > 0 && contactsFiltres.length === 0">
+    Aucun résultat pour "{{ recherche }}".
+  </p>
+</div>
